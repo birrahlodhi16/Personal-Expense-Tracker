@@ -1,0 +1,1047 @@
+
+/* =========================================
+   POCKETPLAN — FUTURISTIC GLASS DASHBOARD
+========================================= */
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --ink: #ffffff;
+    --muted: #c2c8e8;
+    --line: rgba(255, 255, 255, 0.18);
+    --paper: rgba(255, 255, 255, 0.09);
+    --bg: #101a46;
+
+    --purple: #a66aff;
+    --purple-dark: #7955df;
+
+    --green: #55e6c1;
+    --green-bg: rgba(85, 230, 193, 0.15);
+
+    --red: #ff8db5;
+    --red-bg: rgba(255, 141, 181, 0.15);
+
+    --chart-income: #A78BFA;
+    --chart-expense: #38BDF8;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* 2. GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(190, 76, 255, 0.55), transparent 42%),
+        radial-gradient(ellipse at 85% 15%, rgba(0, 190, 255, 0.42), transparent 42%),
+        radial-gradient(ellipse at 85% 85%, rgba(255, 91, 190, 0.35), transparent 38%),
+        linear-gradient(125deg, #211451, #102e65 55%, #07517a);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+strong {
+    color: var(--ink);
+}
+
+h1,
+h2 {
+    font-family: "Manrope", sans-serif;
+    letter-spacing: -0.7px;
+    margin: 0;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+/* 3. SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 238px;
+    padding: 30px 20px;
+
+    background: rgba(18, 29, 76, 0.72);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0 22px 22px 0;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow: 8px 0 35px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin: 0 0 58px 5px;
+
+    color: white;
+    text-decoration: none;
+
+    font: 800 20px "Manrope", sans-serif;
+    letter-spacing: -0.7px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 11px;
+    background: #8175f0;
+
+    color: white;
+    font-size: 19px;
+
+    box-shadow: 0 5px 15px #111b35;
+}
+
+.side-label,
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #aeb9df;
+}
+
+.side-label {
+    margin: 0 0 13px 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 14px;
+    margin: 3px 0;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    color: #d5dcf5;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.nav-link span {
+    font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(
+        110deg,
+        rgba(184, 119, 255, 0.45),
+        rgba(75, 190, 255, 0.25)
+    );
+
+    border-color: rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.tip-card {
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 13px;
+}
+
+.tip-icon {
+    margin-bottom: 13px;
+    color: #a9a0ff;
+    font-size: 19px;
+}
+
+.tip-card strong {
+    font: 700 13px "Manrope", sans-serif;
+}
+
+.tip-card p {
+    margin-bottom: 0;
+    color: #c2cbe5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.sidebar-foot {
+    margin-top: 22px;
+    color: #aeb9df;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* 4. MAIN CONTENT */
+
+.main-content {
+    max-width: 1500px;
+    margin-left: 238px;
+    padding: 38px 4.5% 24px;
+    color: white;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+}
+
+.subheading,
+.history-subtitle {
+    margin: 7px 0 0;
+    color: #c5d1f2;
+    font-size: 12px;
+}
+
+.today-pill {
+    padding: 10px 14px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    color: white;
+    font-size: 12px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+
+    background: #55e6c1;
+    border-radius: 50%;
+}
+
+/* 5. SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card,
+.panel {
+    background: var(--paper);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        var(--shadow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.summary-card {
+    padding: 18px 19px;
+    transition: 0.25s ease;
+}
+
+.summary-card:hover,
+.panel:hover {
+    border-color: rgba(190, 160, 255, 0.55);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(143, 112, 255, 0.12);
+}
+
+.balance-card {
+    background: linear-gradient(
+        115deg,
+        rgba(171, 91, 255, 0.82),
+        rgba(57, 145, 255, 0.72),
+        rgba(236, 103, 192, 0.65)
+    );
+
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #d5dcf5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.summary-icon {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+    font-size: 17px;
+}
+
+.income-icon {
+    color: #62f2c6;
+}
+
+.expense-icon {
+    color: #ff9fbc;
+}
+
+.count-icon {
+    color: #9bdcff;
+}
+
+.money {
+    margin: 15px 0 5px;
+    color: white;
+
+    font: 800 23px "Manrope", sans-serif;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+.card-note {
+    margin: 0;
+    color: #d5dcf5;
+    font-size: 10px;
+}
+
+/* 6. CONTENT PANELS */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    padding: 22px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.heading-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #c9b0ff;
+    font-size: 19px;
+}
+
+/* 7. TRANSACTION FORM */
+
+label {
+    display: block;
+    margin: 0 0 7px;
+
+    color: #e0e6ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+
+    font: inherit;
+}
+
+input::placeholder {
+    color: #b8c2e4;
+}
+
+select option {
+    background: #202d61;
+    color: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #b98aff;
+    box-shadow: 0 0 0 3px rgba(185, 138, 255, 0.18);
+}
+
+form > input,
+form > .form-row {
+    margin-bottom: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-row > div {
+    min-width: 0;
+}
+
+.primary-button {
+    padding: 12px 17px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+
+    background: linear-gradient(110deg, #a76bff, #428cff);
+    color: white;
+
+    font: 700 12px "DM Sans", sans-serif;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(126, 100, 255, 0.3);
+    transition: 0.25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(126, 100, 255, 0.45);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.text-button {
+    padding: 10px;
+
+    border: 0;
+    background: transparent;
+    color: #c9b0ff;
+
+    font: 600 12px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-error {
+    min-height: 14px;
+    margin: 0 0 8px;
+
+    color: #ff9fbc;
+    font-size: 11px;
+}
+
+/* 8. EXPENSE VS INCOME CHART */
+
+.chart-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 20px;
+    padding: 10px 0 18px;
+}
+
+.donut {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 145px;
+    height: 145px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--chart-income) 0% 50%,
+        var(--chart-expense) 50% 100%
+    );
+}
+
+.donut-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+    background: #26346d;
+    color: white;
+}
+
+.donut-center span {
+    color: #c2cbe5;
+    font-size: 10px;
+}
+
+.donut-center strong {
+    max-width: 90px;
+    color: white;
+
+    font: 800 13px "Manrope", sans-serif;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.legend {
+    display: grid;
+    gap: 17px;
+    min-width: 120px;
+}
+
+.legend > div {
+    display: grid;
+    grid-template-columns: 9px 1fr;
+    align-items: center;
+    gap: 0 8px;
+
+    color: #d5defa;
+    font-size: 11px;
+}
+
+.legend strong {
+    grid-column: 2;
+    margin-top: 4px;
+
+    color: white;
+    font: 700 12px "Manrope", sans-serif;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.legend-dot.green {
+    background: var(--chart-income);
+}
+
+.legend-dot.coral {
+    background: var(--chart-expense);
+}
+
+.insight-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 13px;
+
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+    color: #d5defa;
+}
+
+.insight-message > span {
+    font-size: 17px;
+}
+
+.insight-message p {
+    margin: 0;
+    color: #d5defa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* 9. TRANSACTION HISTORY */
+
+.history-panel {
+    padding: 22px 22px 12px;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.record-count {
+    padding: 7px 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 10px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.7fr) repeat(3, minmax(115px, 1fr));
+    gap: 9px;
+    margin: 20px 0 15px;
+}
+
+.toolbar select,
+.search-box input {
+    padding: 10px;
+    font-size: 11px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box span {
+    position: absolute;
+    top: 7px;
+    left: 11px;
+
+    color: #c3cbed;
+    font-size: 19px;
+}
+
+.search-box input {
+    padding-left: 32px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.search-box input::placeholder {
+    color: #c3cbed;
+}
+
+.table-wrap {
+    overflow-x: auto;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.035);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    color: white;
+}
+
+th {
+    padding: 11px 9px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+    background: rgba(255, 255, 255, 0.10);
+    color: #dce5ff;
+
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 9px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+
+    color: #e1e8ff;
+    font-size: 11px;
+}
+
+td:first-child {
+    color: white;
+    font-weight: 700;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 10. TRANSACTION LABELS AND ACTIONS */
+
+.type-pill {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.type-pill.income {
+    background: var(--green-bg);
+    color: #70f0ce;
+}
+
+.type-pill.expense {
+    background: var(--red-bg);
+    color: #ffabc5;
+}
+
+.amount-cell,
+.actions-cell {
+    text-align: right;
+}
+
+.amount-positive {
+    color: #65ebc7;
+    font-weight: 700;
+}
+
+.amount-negative {
+    color: #ff9fbc;
+    font-weight: 700;
+}
+
+.action-button {
+    margin-left: 4px;
+    padding: 6px 8px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.13);
+    color: white;
+
+    font-size: 10px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.action-button:hover {
+    background: rgba(255, 255, 255, 0.23);
+    transform: translateY(-2px);
+}
+
+.action-button.delete {
+    border-color: rgba(255, 150, 175, 0.3);
+    background: rgba(255, 110, 140, 0.13);
+    color: #ffb0c4;
+}
+
+.action-button.delete:hover {
+    background: rgba(255, 110, 140, 0.25);
+}
+
+/* 11. EMPTY STATE AND FOOTER */
+
+.empty-state {
+    display: none;
+    padding: 35px 10px;
+    color: #c3cdef;
+    text-align: center;
+}
+
+.empty-state.visible {
+    display: block;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 10px;
+
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #c9b0ff;
+    font-size: 20px;
+}
+
+.empty-state strong {
+    font: 700 13px "Manrope", sans-serif;
+}
+
+.empty-state p {
+    color: #c3cdef;
+    font-size: 11px;
+}
+
+footer {
+    padding: 23px 0 5px;
+    color: #c1cbed;
+    font-size: 10px;
+    text-align: center;
+}
+
+footer span {
+    padding: 0 5px;
+    color: #b5aef1;
+}
+
+/* 12. TABLET RESPONSIVENESS */
+
+@media (max-width: 1050px) {
+    .main-content {
+        padding-right: 3%;
+        padding-left: 3%;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .chart-wrap {
+        justify-content: flex-start;
+        gap: 45px;
+    }
+}
+
+/* 13. MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        width: auto;
+        height: auto;
+        padding: 13px 18px;
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 0 0 18px 18px;
+    }
+
+    .brand {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 30px;
+    }
+
+    .side-label,
+    .nav-link:not(.active),
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-link.active {
+        margin: 0;
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .nav-link.active span {
+        font-size: 14px;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 25px 16px 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .today-pill {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .summary-grid {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .money {
+        font-size: 19px;
+    }
+
+    .card-top {
+        font-size: 10px;
+    }
+
+    .content-grid {
+        gap: 12px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .chart-wrap {
+        justify-content: space-around;
+        gap: 10px;
+    }
+
+    .donut {
+        width: 125px;
+        height: 125px;
+    }
+
+    .donut-center {
+        width: 91px;
+        height: 91px;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box {
+        grid-column: 1 / -1;
+    }
+
+    .history-panel {
+        padding: 17px 13px 10px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+    }
+
+    .history-subtitle {
+        max-width: 210px;
+    }
+
+    .record-count {
+        white-space: nowrap;
+    }
+
+    table {
+        min-width: 680px;
+    }
+}
+
+/* 14. SMALL MOBILE SCREENS */
+
+@media (max-width: 390px) {
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-card {
+        padding: 12px;
+    }
+
+    .money {
+        font-size: 17px;
+    }
+
+    .chart-wrap {
+        flex-direction: column;
+    }
+
+    .legend {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .form-row {
+        gap: 8px;
+    }
+
+    .toolbar {
+        gap: 7px;
+    }
+}
+
+/* 15. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
